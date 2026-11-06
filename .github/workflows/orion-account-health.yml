@@ -1,0 +1,49 @@
+name: Orion Account health
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */8 * * *'
+
+permissions: {}
+
+concurrency:
+  group: orion-account-health
+  cancel-in-progress: false
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+
+    env:
+      SUPABASE_URL: https://motudnhkjvzpbuxmtnzt.supabase.co
+      SUPABASE_PUBLIC_KEY: sb_publishable_UZCRAJAtpoYRSAsTRR-wZQ_-nW6lhc9
+
+    steps:
+      - name: Check database and authentication availability
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          # This publishable key is public. No privileged credentials are used.
+          database_response="$(curl --proto '=https' \
+            --fail --silent --show-error \
+            --connect-timeout 10 --max-time 25 --retry 2 \
+            --request POST \
+            --header "apikey: ${SUPABASE_PUBLIC_KEY}" \
+            --header 'Content-Type: application/json' \
+            --data '{}' \
+            "${SUPABASE_URL}/rest/v1/rpc/orion_service_health")"
+
+          printf '%s' "${database_response}" \
+            | jq -e '.status == "ok" and .database == true' > /dev/null
+
+          curl --proto '=https' \
+            --fail --silent --show-error \
+            --connect-timeout 10 --max-time 25 --retry 2 \
+            --header "apikey: ${SUPABASE_PUBLIC_KEY}" \
+            --output /dev/null \
+            "${SUPABASE_URL}/auth/v1/settings"
+
+          printf '%s\n' 'PASS: database and authentication services responded.'
