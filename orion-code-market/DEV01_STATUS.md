@@ -1,26 +1,19 @@
-# Orion Code Market — DEV-02 handoff (2026-12-05)
+# Orion Code Market — DEV-05 status (2026-12-05)
 
-Phase 0 V5.2 is approved for development. **No publication or merge authorized.**
+Phase 0 V5.2 is approved for development; public deployment remains unapproved.
 
-## Built locally (artifact in the conversation)
-A new full delivery, `Orion_Code_Market_DEV02_MEGA_PASSE.zip`, supersedes the earlier DEV-01 ZIP.
+## DEV-05 release candidate (local ZIP)
+The conversation artifact `Orion_Code_Market_DEV05_SITE_COMPLET_QA.zip` contains:
+- 12 independent FR/EN pages, one shared `assets/site.css`, one shared `assets/site.js`.
+- QA report and reference screenshots.
+- Direct French home launcher and safe PowerShell synchronization instructions.
+- Noindex rules and placeholder legal copy, since publication is blocked.
 
-- 12 independent FR/EN HTML pages, CSS/JS and Windows-friendly launch page.
-- A single-file French home preview is provided separately.
-- Responsive corrections for narrow screens and improved accessible mobile navigation.
-- Every page is tagged `noindex,nofollow` while the legal notices are drafts.
-- Contact creates a user-reviewed `mailto:` draft only.
-- Static tests: **93/93 plus 39/39 DEV-02 checks passed**; JS syntax passed; ZIP integrity passed.
+Local QA: **48/48 browser render cases** passed using HTML with styles/scripts injected because direct HTTP access was blocked by the test sandbox. Link validation, component parity and mobile menu tests passed. A real Windows browser check of the exact synchronized files is still required. Actual mail-client dispatch was not tested.
 
-## GitHub source parity: NOT YET ACHIEVED
-This branch currently contains the earlier standalone French concept and English companion, not the exact DEV-02 multipage bundle. The local ZIP is **not** deployed to GitHub by this documentation commit. Do not merge this branch as a final release.
+## GitHub source parity
+**Not synchronized.** This branch still contains the legacy staged single-page site and companion English page. Do not merge it as a final release. The ZIP is the newer file bundle, not this branch content.
 
-## QA / release blockers
-- Upload the exact multipage assets into this branch and compare against `main` without replacing the existing homepage.
-- Run a browser-level QA against the exact DEV-02 package on Windows and narrow/mobile devices.
-- Confirm authentic Business Suite screenshots, current product status, permissions and third-party rights.
-- Complete and validate legal notices, privacy and contractual information.
-- Obtain specific publication approval after the release gates pass.
+Next: synchronize the complete `orion-code-market/` subtree via `SYNC_TO_GITHUB.ps1` or an equivalent controlled Git workflow; validate hashes and rerun browser QA on that exact commit.
 
-## Existing work preserved
-Original main branch and the production domain have not been changed by this branch work.
+No public site change, no merge to main, no promise of commercial availability.
